@@ -13,6 +13,20 @@ export interface Props {
   allLabel?: string;
 }
 
+const categoryLabels = {
+  'torta-sencilla': 'Tortas sencillas',
+  'torta-infantil': 'Tortas infantiles',
+  'torta-especial': 'Tortas especiales',
+  'torta-cumpleaños': 'Tortas cumpleaños',
+  'cupcake-sencillo': 'Cupcakes sencillos',
+  'cupcake-tematico': 'Cupcakes temáticos',
+  'pasaboca': 'Pasabocas',
+  'almuerzo': 'Almuerzos',
+  'cena': 'Cenas',
+  'ensalada': 'Ensaladas',
+  'otro': 'Otros',
+};
+
 const { items, filter: activeCategoria, allLabel = 'Todas' } = Astro.props;
 
 const categorias = [...new Set(items.map(i => i.categoria))];
@@ -27,7 +41,7 @@ const filtered = activeCategoria
       <button class="filter-btn" class:list={{ active: !activeCategoria }} data-filter="">{allLabel}</button>
       {categorias.map(cat => (
         <a href={`?categoria=${cat}`} class="filter-btn" class:list={{ active: activeCategoria === cat }}>
-          {cat.charAt(0).toUpperCase() + cat.slice(1)}
+          {categoryLabels[cat] || cat.charAt(0).toUpperCase() + cat.slice(1)}
         </a>
       ))}
     </div>

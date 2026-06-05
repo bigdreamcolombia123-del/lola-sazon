@@ -1,7 +1,7 @@
 ---
 nombre: Torta Artesanal 9
 precio: $Consultar
-categoria: torta
+categoria: torta-sencilla
 foto: /images/products/torta-9.jpg
 destacado: false
 ---

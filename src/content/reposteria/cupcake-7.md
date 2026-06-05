@@ -1,7 +1,7 @@
 ---
 nombre: Cupcake Artesanal 7
 precio: $Consultar
-categoria: cupcake
+categoria: cupcake-sencillo
 foto: /images/products/cupcake-7.jpg
 destacado: false
 ---

@@ -25,7 +25,17 @@ collections:
     fields:
       - { label: "Nombre", name: "nombre", widget: "string" }
       - { label: "Precio", name: "precio", widget: "string", hint: "Ej: $45,000" }
-      - { label: "Categoría", name: "categoria", widget: "select", options: ["torta", "cupcake"] }
+      - label: "Categoría"
+        name: "categoria"
+        widget: "select"
+        options:
+          - { label: "Torta sencilla", value: "torta-sencilla" }
+          - { label: "Torta infantil", value: "torta-infantil" }
+          - { label: "Torta especial", value: "torta-especial" }
+          - { label: "Torta cumpleaños", value: "torta-cumpleaños" }
+          - { label: "Cupcake sencillo", value: "cupcake-sencillo" }
+          - { label: "Cupcake temático", value: "cupcake-tematico" }
+          - { label: "Otro", value: "otro" }
       - { label: "Foto", name: "foto", widget: "image" }
       - { label: "Descripción", name: "descripcion", widget: "text", required: false }
       - { label: "Destacado", name: "destacado", widget: "boolean", default: false, required: false }
@@ -40,7 +50,15 @@ collections:
     fields:
       - { label: "Nombre", name: "nombre", widget: "string" }
       - { label: "Precio", name: "precio", widget: "string", hint: "Ej: $25,000" }
-      - { label: "Categoría", name: "categoria", widget: "select", options: ["pasaboca"] }
+      - label: "Categoría"
+        name: "categoria"
+        widget: "select"
+        options:
+          - { label: "Pasaboca", value: "pasaboca" }
+          - { label: "Almuerzo", value: "almuerzo" }
+          - { label: "Cena", value: "cena" }
+          - { label: "Ensalada", value: "ensalada" }
+          - { label: "Otro", value: "otro" }
       - { label: "Foto", name: "foto", widget: "image" }
       - { label: "Descripción", name: "descripcion", widget: "text", required: false }
       - { label: "Destacado", name: "destacado", widget: "boolean", default: false, required: false }

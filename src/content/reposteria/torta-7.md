@@ -1,7 +1,7 @@
 ---
 nombre: Torta Artesanal 7
 precio: $Consultar
-categoria: torta
+categoria: torta-sencilla
 foto: /images/products/torta-7.jpg
 destacado: false
 ---

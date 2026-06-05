@@ -1,7 +1,7 @@
 ---
 nombre: Cupcake Artesanal 3
 precio: $Consultar
-categoria: cupcake
+categoria: cupcake-sencillo
 foto: /images/products/cupcake-3.jpg
 destacado: false
 ---

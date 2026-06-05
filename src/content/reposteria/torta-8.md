@@ -1,7 +1,7 @@
 ---
 nombre: Torta Artesanal 8
 precio: $Consultar
-categoria: torta
+categoria: torta-sencilla
 foto: /images/products/torta-8.jpg
 destacado: false
 ---

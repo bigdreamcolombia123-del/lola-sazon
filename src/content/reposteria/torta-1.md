@@ -1,7 +1,7 @@
 ---
 nombre: Torta Artesanal 1
 precio: $Consultar
-categoria: torta
+categoria: torta-sencilla
 foto: /images/products/torta-1.jpg
 destacado: false
 ---
