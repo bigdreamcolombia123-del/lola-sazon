@@ -6,19 +6,85 @@ import { getCollection } from 'astro:content';
 const reposteria = await getCollection('reposteria');
 const comidas = await getCollection('comidas');
 const todos = [...reposteria, ...comidas];
-
-const destacados = todos.filter(p => p.data.destacado).slice(0, 4);
+const destacados = todos.filter(p => p.data.destacado).length > 0 ? todos.filter(p => p.data.destacado).slice(0, 4) : todos.slice(0, 4);
 const novedades = todos.slice(0, 4);
+const reposteriaCount = reposteria.length;
+const comidasCount = comidas.length;
 ---
 
 <BaseLayout title="Inicio">
   <section class="hero">
-    <div class="container hero-content">
-      <h1>La sazón de Lolita</h1>
-      <p>Repostería y comidas caseras hechas con amor para endulzar y alegrar tus mejores momentos.</p>
-      <div class="hero-actions">
-        <a href="/reposteria" class="btn btn-primary">Ver Repostería</a>
-        <a href="/comidas" class="btn btn-outline">Ver Comidas</a>
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <span class="hero-badge">Hecho con amor</span>
+          <h1>La <span class="highlight">sazón</span> de <span class="highlight">Lolita</span></h1>
+          <p>Repostería y comidas caseras para endulzar y alegrar tus mejores momentos. Cada producto está hecho con ingredientes frescos y mucho cariño.</p>
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-num">{reposteriaCount}+</span>
+              <span class="stat-label">Productos de repostería</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">{comidasCount}+</span>
+              <span class="stat-label">Comidas caseras</span>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <a href="/reposteria" class="btn btn-primary">Ver Repostería</a>
+            <a href="/comidas" class="btn btn-outline">Ver Comidas</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card hero-card-1">
+            <div class="hero-card-icon">🧁</div>
+            <span>Cupcakes</span>
+          </div>
+          <div class="hero-card hero-card-2">
+            <div class="hero-card-icon">🎂</div>
+            <span>Tortas</span>
+          </div>
+          <div class="hero-card hero-card-3">
+            <div class="hero-card-icon">🥟</div>
+            <span>Pasabocas</span>
+          </div>
+          <div class="hero-deco hero-deco-1"></div>
+          <div class="hero-deco hero-deco-2"></div>
+          <div class="hero-deco hero-deco-3"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section categories">
+    <div class="container">
+      <h2 class="section-title">¿Qué deseas hoy?</h2>
+      <p class="section-subtitle">Explora nuestras categorías y encuentra lo que buscas</p>
+      <div class="categories-grid">
+        <a href="/reposteria" class="category-card">
+          <div class="category-icon">🎂</div>
+          <h3>Repostería</h3>
+          <p>Tortas, cupcakes y postres</p>
+          <span class="category-count">{reposteriaCount} productos</span>
+        </a>
+        <a href="/comidas" class="category-card">
+          <div class="category-icon">🍕</div>
+          <h3>Comidas</h3>
+          <p>Pasabocas y comidas caseras</p>
+          <span class="category-count">{comidasCount} productos</span>
+        </a>
+        <a href="/crea-tu-torta" class="category-card">
+          <div class="category-icon">✨</div>
+          <h3>Crea tu torta</h3>
+          <p>Personalízala a tu gusto</p>
+          <span class="category-count">Paso a paso</span>
+        </a>
+        <a href="/cotizar" class="category-card">
+          <div class="category-icon">📋</div>
+          <h3>Cotizar</h3>
+          <p>Solicita tu presupuesto</p>
+          <span class="category-count">Sin compromiso</span>
+        </a>
       </div>
     </div>
   </section>
@@ -26,8 +92,13 @@ const novedades = todos.slice(0, 4);
   {destacados.length > 0 && (
     <section class="section">
       <div class="container">
-        <h2 class="section-title">Productos destacados</h2>
-        <p class="section-subtitle">Lo más pedido por nuestros clientes</p>
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Destacados</h2>
+            <p class="section-subtitle">Lo más popular entre nuestros clientes</p>
+          </div>
+          <a href="/reposteria" class="btn btn-outline">Ver todos</a>
+        </div>
         <div class="grid-products">
           {destacados.map(p => <ProductCard nombre={p.data.nombre} precio={p.data.precio} foto={p.data.foto} descripcion={p.data.descripcion} />)}
         </div>
@@ -35,48 +106,209 @@ const novedades = todos.slice(0, 4);
     </section>
   )}
 
-  <section class="section bg-alt">
+  <section class="section steps">
     <div class="container">
-      <h2 class="section-title">Novedades</h2>
-      <p class="section-subtitle">Nuestras creaciones más recientes</p>
-      <div class="grid-products">
-        {novedades.map(p => <ProductCard nombre={p.data.nombre} precio={p.data.precio} foto={p.data.foto} descripcion={p.data.descripcion} />)}
+      <h2 class="section-title">¿Cómo pedir?</h2>
+      <p class="section-subtitle">Tres pasos para disfrutar nuestros productos</p>
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-number">1</span>
+          <h3>Elige</h3>
+          <p>Navega por nuestro catálogo de repostería y comidas, o crea tu torta personalizada</p>
+        </div>
+        <div class="step-card">
+          <span class="step-number">2</span>
+          <h3>Cotiza</h3>
+          <p>Selecciona cantidades o personaliza tu pedido y recibe tu cotización por WhatsApp</p>
+        </div>
+        <div class="step-card">
+          <span class="step-number">3</span>
+          <h3>Disfruta</h3>
+          <p>Coordina la entrega y recibe en la puerta de tu casa productos frescos y deliciosos</p>
+        </div>
       </div>
     </div>
   </section>
 
+  {novedades.length > 0 && (
+    <section class="section novedades">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Novedades</h2>
+            <p class="section-subtitle">Nuestras creaciones más recientes</p>
+          </div>
+          <a href="/comidas" class="btn btn-outline">Ver más</a>
+        </div>
+        <div class="grid-products">
+          {novedades.map(p => <ProductCard nombre={p.data.nombre} precio={p.data.precio} foto={p.data.foto} descripcion={p.data.descripcion} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
   <section class="section cta">
     <div class="container cta-content">
-      <h2>¿Listo para pedir?</h2>
-      <p>Contáctanos por WhatsApp y te atenderemos con gusto</p>
-      <a href="https://wa.me/573001234567" target="_blank" rel="noopener" class="btn btn-whatsapp">Escribirnos ahora</a>
+      <h2>¿Listo para hacer tu pedido?</h2>
+      <p>Escríbenos por WhatsApp y te atenderemos con gusto. Hacemos entregas en tu zona.</p>
+      <a href="https://wa.me/573148852082" target="_blank" rel="noopener" class="btn btn-whatsapp">Escribirnos ahora</a>
     </div>
   </section>
 </BaseLayout>
 
 <style>
 .hero {
-  background: linear-gradient(135deg, var(--bg-alt) 0%, var(--bg) 100%);
-  padding: 80px 0;
-  text-align: center;
+  padding: 60px 0 80px;
+  background: linear-gradient(135deg, var(--bg-alt) 0%, var(--white) 100%);
+  position: relative;
+  overflow: hidden;
 }
-.hero-content { max-width: 640px; }
-.hero h1 { font-size: 2.8rem; color: var(--dark); margin-bottom: 16px; }
-.hero p { font-size: 1.15rem; color: var(--text-light); margin-bottom: 32px; line-height: 1.7; }
-.hero-actions { display: flex; gap: 12px; justify-content: center; }
-.bg-alt { background: var(--bg-alt); }
+.hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.hero-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  background: var(--secondary);
+  color: var(--primary);
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.hero h1 { font-size: 3.2rem; color: var(--dark); margin-bottom: 16px; line-height: 1.15; }
+.hero h1 .highlight { color: var(--primary); }
+.hero-text p { font-size: 1.1rem; color: var(--text-light); margin-bottom: 24px; line-height: 1.7; max-width: 480px; }
+.hero-stats { display: flex; gap: 32px; margin-bottom: 32px; }
+.stat { display: flex; flex-direction: column; }
+.stat-num { font-size: 1.6rem; font-weight: 800; color: var(--primary); }
+.stat-label { font-size: 0.8rem; color: var(--text-light); }
+.hero-actions { display: flex; gap: 12px; }
+
+.hero-visual { position: relative; height: 360px; }
+.hero-card {
+  position: absolute;
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-hover);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--dark);
+  z-index: 2;
+  animation: float 3s ease-in-out infinite;
+}
+.hero-card-icon { font-size: 1.5rem; }
+.hero-card-1 { top: 10%; right: 10%; animation-delay: 0s; }
+.hero-card-2 { top: 40%; right: 35%; animation-delay: 1s; }
+.hero-card-3 { top: 65%; right: 15%; animation-delay: 2s; }
+
+.hero-deco {
+  position: absolute;
+  border-radius: 50%;
+  z-index: 1;
+}
+.hero-deco-1 {
+  width: 200px; height: 200px;
+  background: var(--secondary);
+  opacity: 0.4;
+  top: 5%; right: 5%;
+}
+.hero-deco-2 {
+  width: 120px; height: 120px;
+  background: var(--accent-light);
+  opacity: 0.3;
+  bottom: 10%; right: 40%;
+}
+.hero-deco-3 {
+  width: 80px; height: 80px;
+  background: var(--primary);
+  opacity: 0.08;
+  top: 50%; right: 0;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.categories { background: var(--bg-alt); }
+.categories-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.category-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 32px 20px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  text-decoration: none;
+}
+.category-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.category-icon { font-size: 2.5rem; margin-bottom: 12px; }
+.category-card h3 { font-size: 1.1rem; color: var(--dark); margin-bottom: 8px; }
+.category-card p { font-size: 0.85rem; color: var(--text-light); margin-bottom: 8px; }
+.category-count { font-size: 0.8rem; color: var(--primary); font-weight: 600; }
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+.section-header .section-subtitle { margin-bottom: 24px; }
+
+.steps { background: var(--white); }
+.steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.step-card {
+  text-align: center;
+  padding: 40px 24px;
+  border-radius: var(--radius);
+  background: var(--bg-alt);
+  border: 2px solid var(--secondary);
+  transition: var(--transition);
+}
+.step-card:hover { border-color: var(--accent); }
+.step-number {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+}
+.step-card h3 { font-size: 1.15rem; color: var(--dark); margin-bottom: 8px; }
+.step-card p { font-size: 0.9rem; color: var(--text-light); line-height: 1.6; }
+
+.novedades { background: var(--bg-alt); }
+
 .cta {
   text-align: center;
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
   color: white;
+  padding: 80px 0;
 }
 .cta h2 { font-size: 2rem; margin-bottom: 12px; }
-.cta p { font-size: 1.05rem; margin-bottom: 24px; opacity: 0.9; }
-.cta .btn-whatsapp { background: white; color: var(--primary); }
+.cta p { font-size: 1.05rem; margin-bottom: 28px; opacity: 0.9; max-width: 500px; margin-left: auto; margin-right: auto; }
+.cta .btn-whatsapp { background: white; color: var(--primary); font-size: 1.05rem; padding: 14px 32px; }
 .cta .btn-whatsapp:hover { background: var(--secondary); }
-@media (max-width: 640px) {
-  .hero { padding: 60px 0; }
-  .hero h1 { font-size: 2rem; }
-  .hero-actions { flex-direction: column; align-items: center; }
+
+@media (max-width: 768px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero h1 { font-size: 2.2rem; }
+  .hero-visual { height: 280px; }
+  .hero-stats { gap: 20px; }
+  .categories-grid { grid-template-columns: repeat(2, 1fr); }
+  .steps-grid { grid-template-columns: 1fr; }
+  .section-header { flex-direction: column; }
+  .section-header .btn { align-self: flex-start; }
+}
+@media (max-width: 480px) {
+  .categories-grid { grid-template-columns: 1fr; }
+  .hero-actions { flex-direction: column; }
 }
 </style>

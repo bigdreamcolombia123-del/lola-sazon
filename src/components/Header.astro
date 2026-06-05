@@ -1,8 +1,21 @@
 ---
-const pages = [
+const nav = [
   { href: '/', label: 'Inicio' },
-  { href: '/reposteria', label: 'Repostería' },
-  { href: '/comidas', label: 'Comidas' },
+  {
+    label: 'Repostería',
+    dropdown: [
+      { href: '/reposteria?categoria=torta', label: 'Tortas' },
+      { href: '/reposteria?categoria=cupcake', label: 'Cupcakes' },
+      { href: '/reposteria', label: 'Ver todo' },
+    ],
+  },
+  {
+    label: 'Comidas',
+    dropdown: [
+      { href: '/comidas?categoria=pasaboca', label: 'Pasabocas' },
+      { href: '/comidas', label: 'Ver todo' },
+    ],
+  },
   { href: '/crea-tu-torta', label: 'Crea tu torta' },
   { href: '/cotizar', label: 'Cotizar' },
   { href: '/contacto', label: 'Contacto' },
@@ -19,8 +32,21 @@ const pages = [
       <span></span><span></span><span></span>
     </button>
     <nav class="nav" id="nav">
-      {pages.map(p => (
-        <a href={p.href} class="nav-link">{p.label}</a>
+      {nav.map(item => (
+        item.dropdown ? (
+          <div class="dropdown">
+            <button class="nav-link dropdown-btn">{item.label}
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="dropdown-menu">
+              {item.dropdown.map(sub => (
+                <a href={sub.href} class="dropdown-link">{sub.label}</a>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <a href={item.href} class="nav-link">{item.label}</a>
+        )
       ))}
     </nav>
   </div>
@@ -58,16 +84,48 @@ const pages = [
   font-size: 1.1rem;
   color: var(--dark);
 }
-.nav { display: flex; gap: 8px; }
+.nav { display: flex; align-items: center; gap: 4px; }
 .nav-link {
-  padding: 8px 16px;
+  padding: 8px 14px;
   border-radius: var(--radius-sm);
   font-weight: 500;
   font-size: 0.9rem;
   color: var(--text);
   transition: var(--transition);
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 .nav-link:hover { background: var(--secondary); color: var(--primary); }
+
+.dropdown { position: relative; }
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-hover);
+  min-width: 160px;
+  padding: 8px 0;
+  z-index: 200;
+  border: 1px solid var(--secondary);
+}
+.dropdown:hover .dropdown-menu { display: block; }
+.dropdown-link {
+  display: block;
+  padding: 8px 20px;
+  font-size: 0.9rem;
+  color: var(--text);
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.dropdown-link:hover { background: var(--secondary); color: var(--primary); }
+
 .menu-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
 .menu-toggle span { width: 24px; height: 2px; background: var(--dark); border-radius: 2px; transition: var(--transition); }
 
@@ -86,6 +144,14 @@ const pages = [
     box-shadow: var(--shadow);
   }
   .nav.open { display: flex; }
+  .dropdown-menu {
+    position: static;
+    box-shadow: none;
+    border: none;
+    padding-left: 16px;
+    display: none;
+  }
+  .dropdown.open .dropdown-menu { display: block; }
   .logo-text { font-size: 0.95rem; }
 }
 </style>
@@ -93,5 +159,11 @@ const pages = [
 <script>
 document.getElementById('menuToggle')?.addEventListener('click', () => {
   document.getElementById('nav')?.classList.toggle('open');
+});
+document.querySelectorAll('.dropdown-btn').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    if (window.innerWidth > 768) return;
+    e.currentTarget.closest('.dropdown')?.classList.toggle('open');
+  });
 });
 </script>
