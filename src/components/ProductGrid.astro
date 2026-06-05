@@ -1,0 +1,63 @@
+---
+import ProductCard from './ProductCard.astro';
+
+export interface Props {
+  items: Array<{
+    nombre: string;
+    precio: string;
+    foto: string;
+    descripcion?: string;
+    categoria: string;
+  }>;
+  filter?: string;
+  allLabel?: string;
+}
+
+const { items, filter: activeCategoria, allLabel = 'Todas' } = Astro.props;
+
+const categorias = [...new Set(items.map(i => i.categoria))];
+const filtered = activeCategoria
+  ? items.filter(i => i.categoria === activeCategoria)
+  : items;
+---
+
+<div class="product-grid-section">
+  {categorias.length > 1 && (
+    <div class="filters">
+      <button class="filter-btn" class:list={{ active: !activeCategoria }} data-filter="">{allLabel}</button>
+      {categorias.map(cat => (
+        <a href={`?categoria=${cat}`} class="filter-btn" class:list={{ active: activeCategoria === cat }}>
+          {cat.charAt(0).toUpperCase() + cat.slice(1)}
+        </a>
+      ))}
+    </div>
+  )}
+  <div class="grid-products">
+    {filtered.map(item => <ProductCard {...item} />)}
+  </div>
+  {filtered.length === 0 && <p class="empty">No hay productos en esta categoría.</p>}
+</div>
+
+<style>
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: 2px solid var(--secondary);
+  background: transparent;
+  color: var(--text);
+  font-weight: 500;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+}
+.filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+.filter-btn.active { background: var(--primary); border-color: var(--primary); color: white; }
+.empty { text-align: center; color: var(--text-light); padding: 40px 0; font-size: 1.1rem; }
+</style>

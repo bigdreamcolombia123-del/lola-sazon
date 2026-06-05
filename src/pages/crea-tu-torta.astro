@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CakeBuilder from '../components/CakeBuilder.astro';
+---
+
+<BaseLayout title="Crea tu torta" description="Personaliza tu torta ideal paso a paso">
+  <section class="section">
+    <div class="container" style="max-width: 700px">
+      <h1 class="section-title" style="text-align:center">Crea tu torta</h1>
+      <p class="section-subtitle" style="text-align:center">Personaliza cada detalle y te la preparamos como la imaginas</p>
+      <CakeBuilder />
+    </div>
+  </section>
+</BaseLayout>

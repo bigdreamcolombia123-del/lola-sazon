@@ -1,0 +1,17 @@
+{
+  "name": "La sazón de Lolita",
+  "short_name": "Lolita",
+  "description": "Repostería y comidas caseras",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFAF5",
+  "theme_color": "#C73E3E",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

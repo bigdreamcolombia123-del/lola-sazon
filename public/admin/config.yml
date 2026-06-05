@@ -1,0 +1,46 @@
+backend:
+  name: github
+  repo: bigdreamcolombia123-del/lola-sazon
+  branch: main
+  commit_messages:
+    create: "CMS: Crear {{slug}}"
+    update: "CMS: Actualizar {{slug}}"
+    delete: "CMS: Eliminar {{slug}}"
+    uploadMedia: "CMS: Subir {{path}}"
+
+media_library:
+  name: cloudinary
+  config:
+    cloud_name: dge9cnz7c
+    api_key: 437723913513724
+
+collections:
+  - name: reposteria
+    label: "Repostería"
+    label_singular: "Producto de Repostería"
+    folder: src/content/reposteria
+    create: true
+    format: frontmatter
+    slug: "{{slug}}"
+    fields:
+      - { label: "Nombre", name: "nombre", widget: "string" }
+      - { label: "Precio", name: "precio", widget: "string", hint: "Ej: $45,000" }
+      - { label: "Categoría", name: "categoria", widget: "select", options: ["torta", "cupcake"] }
+      - { label: "Foto", name: "foto", widget: "image" }
+      - { label: "Descripción", name: "descripcion", widget: "text", required: false }
+      - { label: "Destacado", name: "destacado", widget: "boolean", default: false, required: false }
+
+  - name: comidas
+    label: "Comidas"
+    label_singular: "Producto de Comidas"
+    folder: src/content/comidas
+    create: true
+    format: frontmatter
+    slug: "{{slug}}"
+    fields:
+      - { label: "Nombre", name: "nombre", widget: "string" }
+      - { label: "Precio", name: "precio", widget: "string", hint: "Ej: $25,000" }
+      - { label: "Categoría", name: "categoria", widget: "select", options: ["pasaboca"] }
+      - { label: "Foto", name: "foto", widget: "image" }
+      - { label: "Descripción", name: "descripcion", widget: "text", required: false }
+      - { label: "Destacado", name: "destacado", widget: "boolean", default: false, required: false }

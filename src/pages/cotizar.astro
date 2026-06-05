@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+---
+
+<BaseLayout title="Cotizar" description="Solicita una cotización de tus productos favoritos">
+  <section class="section">
+    <div class="container" style="max-width: 700px">
+      <h1 class="section-title" style="text-align:center">Cotizar</h1>
+      <p class="section-subtitle" style="text-align:center">Selecciona los productos y las cantidades para recibir tu cotización</p>
+      <QuoteForm />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,97 @@
+---
+const pages = [
+  { href: '/', label: 'Inicio' },
+  { href: '/reposteria', label: 'Repostería' },
+  { href: '/comidas', label: 'Comidas' },
+  { href: '/crea-tu-torta', label: 'Crea tu torta' },
+  { href: '/cotizar', label: 'Cotizar' },
+  { href: '/contacto', label: 'Contacto' },
+];
+---
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="/" class="logo">
+      <img src="/images/logo.jpeg" alt="La sazón de Lolita" class="logo-img" />
+      <span class="logo-text">La sazón de Lolita</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="nav">
+      {pages.map(p => (
+        <a href={p.href} class="nav-link">{p.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<style>
+.header {
+  background: var(--white);
+  border-bottom: 1px solid var(--secondary);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.logo-img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.logo-text {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--dark);
+}
+.nav { display: flex; gap: 8px; }
+.nav-link {
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--text);
+  transition: var(--transition);
+}
+.nav-link:hover { background: var(--secondary); color: var(--primary); }
+.menu-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+.menu-toggle span { width: 24px; height: 2px; background: var(--dark); border-radius: 2px; transition: var(--transition); }
+
+@media (max-width: 768px) {
+  .menu-toggle { display: flex; }
+  .nav {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    flex-direction: column;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--secondary);
+    box-shadow: var(--shadow);
+  }
+  .nav.open { display: flex; }
+  .logo-text { font-size: 0.95rem; }
+}
+</style>
+
+<script>
+document.getElementById('menuToggle')?.addEventListener('click', () => {
+  document.getElementById('nav')?.classList.toggle('open');
+});
+</script>

@@ -1,0 +1,111 @@
+<div class="quote-form" id="quoteForm">
+  <p class="quote-intro">Selecciona los productos que deseas y sus cantidades. Te enviaremos la cotización por WhatsApp.</p>
+
+  <div id="quoteProducts" class="quote-items"></div>
+
+  <div class="quote-total" id="quoteTotal" style="display:none">
+    <h3>Resumen de tu pedido</h3>
+    <div id="quoteSummary"></div>
+    <a id="quoteWhatsapp" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp">
+      Solicitar cotización por WhatsApp
+    </a>
+  </div>
+</div>
+
+<style>
+.quote-intro { text-align: center; color: var(--text-light); margin-bottom: 32px; font-size: 1rem; }
+.quote-items { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+.quote-item {
+  display: flex; align-items: center; gap: 16px;
+  padding: 16px; background: var(--white); border-radius: var(--radius-sm);
+  border: 2px solid var(--secondary);
+}
+.quote-item-img { width: 64px; height: 64px; border-radius: var(--radius-sm); object-fit: cover; }
+.quote-item-info { flex: 1; }
+.quote-item-name { font-weight: 600; color: var(--dark); font-size: 0.95rem; }
+.quote-item-price { color: var(--primary); font-weight: 700; font-size: 0.9rem; }
+.quote-item-qty { display: flex; align-items: center; gap: 8px; }
+.quote-item-qty button {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 2px solid var(--secondary); background: transparent;
+  font-size: 1.1rem; cursor: pointer; transition: var(--transition);
+  display: flex; align-items: center; justify-content: center;
+}
+.quote-item-qty button:hover { border-color: var(--primary); color: var(--primary); }
+.quote-item-qty span { font-weight: 700; min-width: 24px; text-align: center; }
+.quote-total { text-align: center; margin-top: 24px; }
+.quote-total h3 { margin-bottom: 16px; color: var(--dark); }
+#quoteSummary { margin-bottom: 16px; line-height: 1.8; font-size: 0.95rem; }
+</style>
+
+<script>
+(function() {
+  const loadProducts = async () => {
+    try {
+      const resp = await fetch('/api/products.json');
+      const products = await resp.json();
+      const container = document.getElementById('quoteProducts');
+      container.innerHTML = products.map((p, i) => `
+        <div class="quote-item" data-index="${i}">
+          <img src="${p.foto}" alt="${p.nombre}" class="quote-item-img" />
+          <div class="quote-item-info">
+            <div class="quote-item-name">${p.nombre}</div>
+            <div class="quote-item-price">${p.precio}</div>
+          </div>
+          <div class="quote-item-qty">
+            <button class="qty-minus" data-index="${i}">−</button>
+            <span class="qty-value" data-index="${i}">0</span>
+            <button class="qty-plus" data-index="${i}">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.qty-minus').forEach(btn => {
+        btn.addEventListener('click', () => updateQty(btn.dataset.index, -1));
+      });
+      container.querySelectorAll('.qty-plus').forEach(btn => {
+        btn.addEventListener('click', () => updateQty(btn.dataset.index, 1));
+      });
+    } catch (e) {
+      console.error('Error loading products:', e);
+      document.getElementById('quoteProducts').innerHTML = '<p>Error al cargar productos.</p>';
+    }
+  };
+
+  const quantities = {};
+
+  const updateQty = (index, delta) => {
+    quantities[index] = Math.max(0, (quantities[index] || 0) + delta);
+    const span = document.querySelector(`.qty-value[data-index="${index}"]`);
+    if (span) span.textContent = quantities[index];
+    updateSummary();
+  };
+
+  const updateSummary = async () => {
+    const resp = await fetch('/api/products.json');
+    const products = await resp.json();
+    const selected = Object.entries(quantities).filter(([, qty]) => qty > 0);
+
+    const summary = document.getElementById('quoteSummary');
+    const total = document.getElementById('quoteTotal');
+
+    if (selected.length === 0) {
+      total.style.display = 'none';
+      return;
+    }
+
+    let html = '';
+    let msgParts = ['Hola, quiero cotizar los siguientes productos:%0A'];
+    selected.forEach(([index, qty]) => {
+      const p = products[index];
+      html += `<p>• ${p.nombre} × ${qty} = ${p.precio.replace('$', '')} c/u</p>`;
+      msgParts.push(`- ${p.nombre} x${qty} (${p.precio} c/u)`);
+    });
+    summary.innerHTML = html;
+    document.getElementById('quoteWhatsapp').href = `https://wa.me/573001234567?text=${msgParts.join('%0A')}`;
+    total.style.display = 'block';
+  };
+
+  loadProducts();
+})();
+</script>

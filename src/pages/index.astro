@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { getCollection } from 'astro:content';
+
+const reposteria = await getCollection('reposteria');
+const comidas = await getCollection('comidas');
+const todos = [...reposteria, ...comidas];
+
+const destacados = todos.filter(p => p.data.destacado).slice(0, 4);
+const novedades = todos.slice(0, 4);
+---
+
+<BaseLayout title="Inicio">
+  <section class="hero">
+    <div class="container hero-content">
+      <h1>La sazón de Lolita</h1>
+      <p>Repostería y comidas caseras hechas con amor para endulzar y alegrar tus mejores momentos.</p>
+      <div class="hero-actions">
+        <a href="/reposteria" class="btn btn-primary">Ver Repostería</a>
+        <a href="/comidas" class="btn btn-outline">Ver Comidas</a>
+      </div>
+    </div>
+  </section>
+
+  {destacados.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Productos destacados</h2>
+        <p class="section-subtitle">Lo más pedido por nuestros clientes</p>
+        <div class="grid-products">
+          {destacados.map(p => <ProductCard nombre={p.data.nombre} precio={p.data.precio} foto={p.data.foto} descripcion={p.data.descripcion} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section bg-alt">
+    <div class="container">
+      <h2 class="section-title">Novedades</h2>
+      <p class="section-subtitle">Nuestras creaciones más recientes</p>
+      <div class="grid-products">
+        {novedades.map(p => <ProductCard nombre={p.data.nombre} precio={p.data.precio} foto={p.data.foto} descripcion={p.data.descripcion} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta">
+    <div class="container cta-content">
+      <h2>¿Listo para pedir?</h2>
+      <p>Contáctanos por WhatsApp y te atenderemos con gusto</p>
+      <a href="https://wa.me/573001234567" target="_blank" rel="noopener" class="btn btn-whatsapp">Escribirnos ahora</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+.hero {
+  background: linear-gradient(135deg, var(--bg-alt) 0%, var(--bg) 100%);
+  padding: 80px 0;
+  text-align: center;
+}
+.hero-content { max-width: 640px; }
+.hero h1 { font-size: 2.8rem; color: var(--dark); margin-bottom: 16px; }
+.hero p { font-size: 1.15rem; color: var(--text-light); margin-bottom: 32px; line-height: 1.7; }
+.hero-actions { display: flex; gap: 12px; justify-content: center; }
+.bg-alt { background: var(--bg-alt); }
+.cta {
+  text-align: center;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+}
+.cta h2 { font-size: 2rem; margin-bottom: 12px; }
+.cta p { font-size: 1.05rem; margin-bottom: 24px; opacity: 0.9; }
+.cta .btn-whatsapp { background: white; color: var(--primary); }
+.cta .btn-whatsapp:hover { background: var(--secondary); }
+@media (max-width: 640px) {
+  .hero { padding: 60px 0; }
+  .hero h1 { font-size: 2rem; }
+  .hero-actions { flex-direction: column; align-items: center; }
+}
+</style>

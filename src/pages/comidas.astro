@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import { getCollection } from 'astro:content';
+
+const comidas = await getCollection('comidas');
+const items = comidas.map(p => ({
+  nombre: p.data.nombre,
+  precio: p.data.precio,
+  foto: p.data.foto,
+  descripcion: p.data.descripcion,
+  categoria: p.data.categoria,
+}));
+
+const activeFilter = Astro.url.searchParams.get('categoria') || '';
+---
+
+<BaseLayout title="Comidas" description="Pasabocas y comidas caseras">
+  <section class="section">
+    <div class="container">
+      <h1 class="section-title">Comidas</h1>
+      <p class="section-subtitle">Pasabocas y comidas caseras para compartir en familia</p>
+      <ProductGrid items={items} filter={activeFilter} />
+    </div>
+  </section>
+</BaseLayout>
